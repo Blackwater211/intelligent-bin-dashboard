@@ -93,3 +93,4 @@ For BIN 01–04 while DIP 3 and DIP 4 remain OFF:
 ## Security note
 
 Do not commit Wi-Fi passwords, ThingSpeak Write API Keys, Read API Keys, or Alerts API Keys to a public GitHub repository.
+Dashboard deployment trigger.
