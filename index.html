@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IoT Intelligent Bin fleet monitoring dashboard" />
+  <title>Intelligent Bin Fleet Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">IOT INTELLIGENT BIN</p>
+        <h1>Fleet Management Dashboard</h1>
+        <p class="subtitle">Live fill monitoring for BIN 01–04 via ThingSpeak</p>
+      </div>
+      <div class="connection-wrap">
+        <span id="connectionDot" class="status-dot"></span>
+        <span id="connectionText">Not connected</span>
+      </div>
+    </header>
+
+    <section class="setup-panel" aria-label="ThingSpeak connection">
+      <div class="setup-copy">
+        <h2>ThingSpeak Connection</h2>
+        <p>
+          Channel ID is preconfigured. For a private channel, paste your
+          <strong>Read API Key</strong>. It is kept only for this browser tab
+          and is not stored in the website source.
+        </p>
+      </div>
+
+      <div class="setup-controls">
+        <label>
+          Channel ID
+          <input id="channelId" type="text" value="3441057" inputmode="numeric" />
+        </label>
+
+        <label>
+          Read API Key
+          <input id="readApiKey" type="password" placeholder="Paste private Read API Key" autocomplete="off" />
+        </label>
+
+        <button id="connectBtn" type="button">Connect / Refresh</button>
+      </div>
+      <p id="errorMessage" class="error-message" role="alert"></p>
+    </section>
+
+    <section class="summary-grid" aria-label="Fleet summary">
+      <article class="summary-card">
+        <span class="summary-label">Configured Bins</span>
+        <strong class="summary-value">4</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Bins Reporting</span>
+        <strong id="reportingCount" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Full Bins</span>
+        <strong id="fullCount" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Full Threshold</span>
+        <strong class="summary-value">60%</strong>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">LIVE STATUS</p>
+        <h2>Bin Fleet</h2>
+      </div>
+      <div class="refresh-info">
+        <span>Auto-refresh: 20 s</span>
+        <span id="lastSync">Last sync: —</span>
+      </div>
+    </section>
+
+    <section id="binGrid" class="bin-grid" aria-live="polite">
+      <!-- Cards are rendered by script.js -->
+    </section>
+
+    <footer>
+      <p>
+        One physical prototype can simulate multiple bins using DIP-switch Bin IDs.
+        Latest cloud reading for each Bin ID is displayed independently.
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
